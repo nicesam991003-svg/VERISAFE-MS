@@ -10,6 +10,8 @@ const getInitialTheme = () => {
   return 'light';
 };
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://verisafe-ms-backend.onrender.com/api';
+
 export const useStore = create((set) => ({
   theme: getInitialTheme(),
   isSandbox: false,
@@ -31,7 +33,7 @@ export const useStore = create((set) => ({
   enableSandbox: async () => {
     try {
       // Call backend to generate session
-      const response = await axios.post('http://localhost:4000/api/auth/sandbox');
+      const response = await axios.post(`${API_BASE_URL}/auth/sandbox`);
       if (response.data.success) {
         const token = response.data.token;
         localStorage.setItem('sandboxToken', token);

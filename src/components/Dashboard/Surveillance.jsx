@@ -6,11 +6,14 @@ import { io } from 'socket.io-client';
 export default function Surveillance() {
   const [readiness, setReadiness] = useState(92);
   const [socketAlert, setSocketAlert] = useState(null);
+  const [socket, setSocket] = useState(null);
 
   useEffect(() => {
-    const socket = io('http://localhost:4000');
-    
-    socket.on('risk_score_updated', (data) => {
+    const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'https://verisafe-ms-backend.onrender.com';
+    const newSocket = io(SOCKET_URL);
+    setSocket(newSocket);
+
+    newSocket.on('risk_score_updated', (data) => {
       console.log('Socket event received:', data);
       setSocketAlert(data.message);
       // Automatically decrease readiness below 90 to trigger the red flashing UI
